@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1eb">
+  <title>海棠 · 指间花开</title>
+  <style>
+    :root { color-scheme: light; color: #292820; background: #f4f1eb; font: 16px/1.55 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body, figure, h1, p { margin: 0; }
+    main { min-height: 100svh; display: flex; flex-direction: column; }
+    figure { flex: 1; display: grid; place-items: center; position: relative; isolation: isolate; padding: 2vh 0; }
+    #flower { display: block; width: min(75vw, 108svh); height: auto; }
+    figcaption { position: absolute; left: clamp(24px, 4vw, 80px); bottom: clamp(22px, 6vh, 80px); }
+    h1 { font: 500 clamp(3rem, 5vw, 6rem)/1.25 "Songti SC", "Noto Serif CJK SC", serif; letter-spacing: .1em; }
+    footer { margin: 0 4vw; padding: 16px 0; border-top: 1px solid #b5b0a5; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; }
+    button { font: inherit; font-size: .9rem; color: #fffdf8; background: #36392f; border: 0; padding: 10px 19px; border-radius: 30px; cursor: pointer; }
+    button:disabled { opacity: .65; }
+    #status { font-size: .875rem; color: #57584f; }
+    #status:empty { display: none; }
+    .progress { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: .875rem; }
+    #range { width: clamp(90px, 11vw, 200px); height: 22px; margin: 0; accent-color: #494c40; cursor: pointer; }
+    output { width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+    #preview { position: fixed; top: max(16px, env(safe-area-inset-top)); right: 4vw; z-index: 2; width: clamp(126px, 17vw, 220px); overflow: hidden; border-radius: 12px; background: #fffdf9; box-shadow: 0 2px 14px #382f201c; }
+    #preview:not([open]) { width: auto; }
+    #preview summary { padding: 7px 12px; font-size: .875rem; cursor: pointer; }
+    #feedback { display: block; width: 100%; height: auto; transform: scaleX(-1); }
+    :focus-visible { outline: 2px solid #35492f; outline-offset: 4px; }
+    @media (max-width: 850px) {
+      figure { align-content: center; padding: 24px 0; }
+      #flower { width: min(100%, 95svh); }
+      figcaption { position: static; justify-self: start; margin: 18px 5vw 0; }
+      h1 { font-size: 2.5rem; }
+      footer { margin: 0 5vw; gap: 8px 12px; }
+      #status { order: 3; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <figure>
+      <img id="flower" src="assets/cover.webp" width="1112" height="834" alt="一枝粉色海棠，花瓣随指尖开合">
+      <figcaption><h1>海棠</h1></figcaption>
+    </figure>
+    <footer>
+      <button id="toggle">开启手势控制</button>
+      <span id="status" role="status"></span>
+      <div class="progress"><label for="range">开合</label><input id="range" type="range" min="0" max="1000" value="1000"><output id="percent" for="range">100%</output></div>
+    </footer>
+  </main>
+  <details id="preview" hidden open>
+    <summary>镜头预览</summary>
+    <canvas id="feedback" width="640" height="480" aria-label="镜像摄像头画面及指尖连线"></canvas>
+  </details>
+  <video id="camera" hidden muted playsinline></video>
+  <script src="assets/hands.js"></script>
+  <script src="assets/frames.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
